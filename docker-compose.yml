@@ -1,0 +1,18 @@
+services:
+  minio:
+    image: minio/minio:latest
+    container_name: minio_demo # Nom du conteneur
+    ports:
+      - "7000:9000" # Mappe le port par défaut de MinIO
+      - "7001:9001" # Mappe le port de la console d'administration
+    environment:
+      MINIO_ROOT_USER: miniadmin  # Définit les identifiants d'accès
+      MINIO_ROOT_PASSWORD: miniadmin123 # Définit les identifiants d'accès
+    volumes: 
+      - mini_data:/data # Monte le volume pour persister les données
+    command: server /data --console-address ":9001" # Démarre le serveur MinIO avec l'interface console sur le port 9001
+    restart: unless-stopped # Redemarre le conteneur sauf si il est arrete manuellement
+
+volumes:
+  mini_data: {} 
+  
